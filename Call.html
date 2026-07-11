@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Irish Calculator Hub - Tax, Mortgage, Currency &amp; Unit Converters</title>
+<meta name="description" content="Free Irish calculators: redundancy, inheritance tax (CAT), stamp duty, Help-to-Buy, rent tax credit, BIK, VRT, mortgage, VAT, currency, height and weight converters.">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { font-family:-apple-system,Helvetica,Arial,sans-serif; background:#f4f6f8; color:#1a2b3c; }
+.hdr { background:#169B62; color:#ffffff; padding:18px 16px 14px 16px; text-align:center; }
+.hdr h1 { font-size:20px; font-weight:700; }
+.hdr p { font-size:12px; opacity:0.9; margin-top:4px; }
+.wrap { max-width:520px; margin:0 auto; padding:14px; }
+.grid { display:-webkit-flex; display:flex; -webkit-flex-wrap:wrap; flex-wrap:wrap; margin:-5px; }
+.tile { width:50%; padding:5px; }
+.tile button { width:100%; background:#ffffff; border:1px solid #dde3e8; border-radius:12px; padding:16px 8px; font-size:14px; font-weight:600; color:#1a2b3c; cursor:pointer; }
+.tile button:active { background:#e8f5ef; }
+.tile .ico { font-size:22px; display:block; margin-bottom:6px; }
+.calc { display:none; background:#ffffff; border:1px solid #dde3e8; border-radius:12px; padding:16px; margin-top:6px; }
+.calc h2 { font-size:17px; margin-bottom:12px; color:#169B62; }
+.calc label { display:block; font-size:12px; font-weight:600; color:#5a6b7c; margin:10px 0 4px 0; }
+.calc input, .calc select { width:100%; padding:12px; font-size:16px; border:1px solid #c5cdd4; border-radius:8px; background:#ffffff; -webkit-appearance:none; }
+.calc .go { width:100%; margin-top:14px; padding:14px; background:#169B62; color:#ffffff; border:none; border-radius:8px; font-size:16px; font-weight:700; cursor:pointer; }
+.calc .go:active { background:#0e7a4b; }
+.res { margin-top:14px; padding:12px; background:#e8f5ef; border-radius:8px; font-size:14px; display:none; }
+.res b { font-size:18px; color:#0e7a4b; display:block; margin-top:2px; }
+.res .ln { margin-top:6px; }
+.back { display:none; margin:0 0 4px 0; background:none; border:none; color:#169B62; font-size:14px; font-weight:700; padding:8px 0; cursor:pointer; }
+.note { font-size:11px; color:#8a99a8; margin-top:10px; line-height:1.4; }
+.row2 { display:-webkit-flex; display:flex; margin:0 -4px; }
+.row2 > div { width:50%; padding:0 4px; }
+.ftr { text-align:center; font-size:11px; color:#8a99a8; padding:20px 14px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="hdr"><h1>Irish Calculator Hub</h1><p>Tax, money &amp; unit calculators for Ireland</p></div>
+<div class="wrap">
+<button class="back" id="backBtn" onclick="goHome()">&#8592; All calculators</button>
+<div class="grid" id="menu">
+<div class="tile"><button onclick="show('c_height')"><span class="ico">&#128207;</span>Height ft &#8596; cm</button></div>
+<div class="tile"><button onclick="show('c_weight')"><span class="ico">&#9878;</span>Weight kg / lb / st</button></div>
+<div class="tile"><button onclick="show('c_fx')"><span class="ico">&#128177;</span>Currency</button></div>
+<div class="tile"><button onclick="show('c_mort')"><span class="ico">&#127968;</span>Mortgage</button></div>
+<div class="tile"><button onclick="show('c_loan')"><span class="ico">&#128176;</span>Loan</button></div>
+<div class="tile"><button onclick="show('c_vat')"><span class="ico">&#129534;</span>VAT</button></div>
+<div class="tile"><button onclick="show('c_pct')"><span class="ico">&#37;</span>Percentage</button></div>
+<div class="tile"><button onclick="show('c_red')"><span class="ico">&#128188;</span>Redundancy</button></div>
+<div class="tile"><button onclick="show('c_cat')"><span class="ico">&#127873;</span>Inheritance Tax</button></div>
+<div class="tile"><button onclick="show('c_sd')"><span class="ico">&#128273;</span>Stamp Duty</button></div>
+<div class="tile"><button onclick="show('c_htb')"><span class="ico">&#127960;</span>Help to Buy</button></div>
+<div class="tile"><button onclick="show('c_rent')"><span class="ico">&#128717;</span>Rent Tax Credit</button></div>
+<div class="tile"><button onclick="show('c_bik')"><span class="ico">&#128663;</span>BIK Company Car</button></div>
+<div class="tile"><button onclick="show('c_vrt')"><span class="ico">&#128666;</span>VRT Import</button></div>
+<div class="tile"><button onclick="show('c_mup')"><span class="ico">&#127866;</span>Drink Units / MUP</button></div>
+</div>
+
+<div class="calc" id="c_height">
+<h2>Height Converter</h2>
+<div class="row2"><div><label>Feet</label><input type="number" id="hFt" oninput="hFromImp()"></div>
+<div><label>Inches</label><input type="number" id="hIn" oninput="hFromImp()"></div></div>
+<label>Centimetres</label><input type="number" id="hCm" oninput="hFromCm()">
+<div class="res" id="hRes" style="display:block;">Type in either side &#8212; converts live.</div>
+</div>
+
+<div class="calc" id="c_weight">
+<h2>Weight Converter</h2>
+<label>Kilograms</label><input type="number" id="wKg" oninput="wFrom('kg')">
+<label>Pounds</label><input type="number" id="wLb" oninput="wFrom('lb')">
+<div class="row2"><div><label>Stone</label><input type="number" id="wSt" oninput="wFrom('st')"></div>
+<div><label>Pounds (with stone)</label><input type="number" id="wStLb" oninput="wFrom('st')"></div></div>
+</div>
+
+<div class="calc" id="c_fx">
+<h2>Currency Converter</h2>
+<label>Amount</label><input type="number" id="fxAmt" value="100">
+<div class="row2"><div><label>From</label><select id="fxFrom"><option>EUR</option><option>GBP</option><option>USD</option><option>AUD</option><option>CAD</option><option>PLN</option></select></div>
+<div><label>To</label><select id="fxTo"><option>GBP</option><option>EUR</option><option>USD</option><option>AUD</option><option>CAD</option><option>PLN</option></select></div></div>
+<button class="go" onclick="fxGo()">Convert</button>
+<div class="res" id="fxRes"></div>
+<div class="note">Live ECB reference rates via Frankfurter API. Indicative only &#8212; banks and FX services apply margins.</div>
+</div>
+
+<div class="calc" id="c_mort">
+<h2>Mortgage Calculator</h2>
+<label>Loan amount (&#8364;)</label><input type="number" id="mAmt" value="300000">
+<label>Interest rate (% per year)</label><input type="number" id="mRate" step="0.01" value="3.8">
+<label>Term (years)</label><input type="number" id="mYrs" value="30">
+<button class="go" onclick="mortGo('m')">Calculate</button>
+<div class="res" id="mRes"></div>
+</div>
+
+<div class="calc" id="c_loan">
+<h2>Loan Calculator</h2>
+<label>Loan amount (&#8364;)</label><input type="number" id="lAmt" value="20000">
+<label>Interest rate (APR %)</label><input type="number" id="lRate" step="0.01" value="7.5">
+<label>Term (years)</label><input type="number" id="lYrs" value="5">
+<button class="go" onclick="mortGo('l')">Calculate</button>
+<div class="res" id="lRes"></div>
+</div>
+
+<div class="calc" id="c_vat">
+<h2>VAT Calculator</h2>
+<label>Amount (&#8364;)</label><input type="number" id="vAmt" value="100">
+<label>VAT rate</label><select id="vRate"><option value="23">23% standard</option><option value="13.5">13.5% reduced</option><option value="9">9% second reduced</option><option value="4.8">4.8% livestock</option><option value="0">0% zero</option></select>
+<label>Direction</label><select id="vDir"><option value="add">Add VAT (net &#8594; gross)</option><option value="rem">Remove VAT (gross &#8594; net)</option></select>
+<button class="go" onclick="vatGo()">Calculate</button>
+<div class="res" id="vRes"></div>
+</div>
+
+<div class="calc" id="c_pct">
+<h2>Percentage Calculator</h2>
+<div class="row2"><div><label>X</label><input type="number" id="pX" value="15"></div>
+<div><label>Y</label><input type="number" id="pY" value="200"></div></div>
+<button class="go" onclick="pctGo()">Calculate</button>
+<div class="res" id="pRes"></div>
+</div>
+
+<div class="calc" id="c_red">
+<h2>Statutory Redundancy</h2>
+<label>Years of service (e.g. 6.5)</label><input type="number" id="rYrs" step="0.1">
+<label>Gross weekly pay (&#8364;)</label><input type="number" id="rPay">
+<button class="go" onclick="redGo()">Calculate</button>
+<div class="res" id="rRes"></div>
+<div class="note">Statutory formula: 2 weeks per year of service plus 1 bonus week, weekly pay capped at &#8364;600. Tax-free. Requires 2+ years service.</div>
+</div>
+
+<div class="calc" id="c_cat">
+<h2>Inheritance / Gift Tax (CAT)</h2>
+<label>Value received (&#8364;)</label><input type="number" id="catVal">
+<label>Relationship to giver</label><select id="catGrp"><option value="400000">Group A - child (&#8364;400,000)</option><option value="40000">Group B - sibling, niece/nephew, grandchild (&#8364;40,000)</option><option value="20000">Group C - other (&#8364;20,000)</option></select>
+<label>Prior gifts/inheritances used from this threshold (&#8364;)</label><input type="number" id="catPrior" value="0">
+<button class="go" onclick="catGo()">Calculate</button>
+<div class="res" id="catRes"></div>
+<div class="note">CAT rate 33%. Lifetime thresholds since 1991 aggregate per group. Small gift exemption (&#8364;3,000/year) not included.</div>
+</div>
+
+<div class="calc" id="c_sd">
+<h2>Stamp Duty (Residential)</h2>
+<label>Purchase price (&#8364;)</label><input type="number" id="sdVal">
+<button class="go" onclick="sdGo()">Calculate</button>
+<div class="res" id="sdRes"></div>
+<div class="note">1% to &#8364;1m, 2% on &#8364;1m&#8211;&#8364;1.5m, 6% above &#8364;1.5m. Non-residential is a flat 7.5%. Bulk-purchase 15% rate not included.</div>
+</div>
+
+<div class="calc" id="c_htb">
+<h2>Help to Buy</h2>
+<label>Purchase price / build cost (&#8364;)</label><input type="number" id="htbPrice">
+<label>Income tax + DIRT paid, last 4 years (&#8364;)</label><input type="number" id="htbTax">
+<button class="go" onclick="htbGo()">Calculate</button>
+<div class="res" id="htbRes"></div>
+<div class="note">New builds and self-builds only, price max &#8364;500,000, minimum 70% mortgage (LTV). Refund is the lowest of: 10% of price, &#8364;30,000, or tax paid.</div>
+</div>
+
+<div class="calc" id="c_rent">
+<h2>Rent Tax Credit</h2>
+<label>Annual rent paid (&#8364;)</label><input type="number" id="rtRent">
+<label>Assessment</label><select id="rtType"><option value="1000">Single (&#8364;1,000 max)</option><option value="2000">Jointly assessed couple (&#8364;2,000 max)</option></select>
+<button class="go" onclick="rentGo()">Calculate</button>
+<div class="res" id="rtRes"></div>
+<div class="note">Credit is 20% of rent, capped. Private tenancies registered with RTB (and certain digs/rent-a-room for students).</div>
+</div>
+
+<div class="calc" id="c_bik">
+<h2>BIK - Company Car</h2>
+<label>Original Market Value / OMV (&#8364;)</label><input type="number" id="bOmv">
+<label>Annual business km</label><input type="number" id="bKm" value="20000">
+<label>CO2 category</label><select id="bCat"><option value="0">A (0-59 g/km incl. EV)</option><option value="1">B (60-99)</option><option value="2">C (100-139)</option><option value="3">D (140-179)</option><option value="4">E (180+)</option></select>
+<label>OMV reduction (&#8364;) &#8212; universal relief, higher for EVs</label><input type="number" id="bRelief" value="10000">
+<label>Your marginal tax rate</label><select id="bTax"><option value="0.52">52% (higher + PRSI + USC)</option><option value="0.285">28.5% (standard + PRSI + USC)</option></select>
+<button class="go" onclick="bikGo()">Calculate</button>
+<div class="res" id="bRes"></div>
+<div class="note">Estimate only &#8212; verify current OMV reliefs with Revenue as they change yearly and EVs get an additional deduction.</div>
+</div>
+
+<div class="calc" id="c_vrt">
+<h2>VRT - Car Import</h2>
+<label>OMSP - Irish market value (&#8364;)</label><input type="number" id="vrOmsp">
+<label>CO2 emissions (g/km WLTP)</label><input type="number" id="vrCo2">
+<label>NOx (mg/km, optional)</label><input type="number" id="vrNox" value="0">
+<button class="go" onclick="vrtGo()">Calculate</button>
+<div class="res" id="vrRes"></div>
+<div class="note">Category A passenger cars. Excludes customs duty and VAT which apply to non-EU (incl. UK) imports. Estimate only.</div>
+</div>
+
+<div class="calc" id="c_mup">
+<h2>Drink Units &amp; Minimum Price</h2>
+<label>Volume (ml)</label><input type="number" id="muMl" value="500">
+<label>ABV (%)</label><input type="number" id="muAbv" step="0.1" value="4.5">
+<button class="go" onclick="mupGo()">Calculate</button>
+<div class="res" id="muRes"></div>
+<div class="note">MUP in Ireland is &#8364;0.10 per gram of alcohol. Standard drink = 10g.</div>
+</div>
+
+</div>
+<div class="ftr">Figures based on Budget 2026 rules. Estimates only &#8212; not financial or tax advice. Verify with Revenue.ie / Citizens Information.</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+window.show = function(id) {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'block';
+  var cs = document.getElementsByClassName('calc');
+  for (var i = 0; i < cs.length; i++) { cs[i].style.display = 'none'; }
+  document.getElementById(id).style.display = 'block';
+  window.scrollTo(0, 0);
+};
+window.goHome = function() {
+  document.getElementById('menu').style.display = '-webkit-flex';
+  document.getElementById('menu').style.display = 'flex';
+  document.getElementById('backBtn').style.display = 'none';
+  var cs = document.getElementsByClassName('calc');
+  for (var i = 0; i < cs.length; i++) { cs[i].style.display = 'none'; }
+};
+function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function out(id, html) { var e = document.getElementById(id); e.innerHTML = html; e.style.display = 'block'; }
+function eur(n) { return '\u20AC' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+// Height
+window.hFromImp = function() {
+  var cm = (num('hFt') * 12 + num('hIn')) * 2.54;
+  document.getElementById('hCm').value = cm ? cm.toFixed(1) : '';
+};
+window.hFromCm = function() {
+  var totIn = num('hCm') / 2.54;
+  document.getElementById('hFt').value = Math.floor(totIn / 12);
+  document.getElementById('hIn').value = (totIn % 12).toFixed(1);
+};
+
+// Weight
+window.wFrom = function(src) {
+  var kg = 0;
+  if (src === 'kg') { kg = num('wKg'); }
+  if (src === 'lb') { kg = num('wLb') * 0.45359237; }
+  if (src === 'st') { kg = (num('wSt') * 14 + num('wStLb')) * 0.45359237; }
+  var lb = kg / 0.45359237;
+  if (src !== 'kg') { document.getElementById('wKg').value = kg.toFixed(1); }
+  if (src !== 'lb') { document.getElementById('wLb').value = lb.toFixed(1); }
+  if (src !== 'st') {
+    document.getElementById('wSt').value = Math.floor(lb / 14);
+    document.getElementById('wStLb').value = (lb % 14).toFixed(1);
+  }
+};
+
+// Currency - Frankfurter (ECB rates, no key needed)
+window.fxGo = function() {
+  var amt = num('fxAmt');
+  var f = document.getElementById('fxFrom').value;
+  var t = document.getElementById('fxTo').value;
+  if (f === t) { out('fxRes', 'Same currency.'); return; }
+  out('fxRes', 'Fetching rate...');
+  fetch('https://api.frankfurter.app/latest?amount=' + amt + '&from=' + f + '&to=' + t)
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      var v = d.rates[t];
+      out('fxRes', amt + ' ' + f + ' =<b>' + v.toFixed(2) + ' ' + t + '</b><div class="ln">Rate date: ' + d.date + '</div>');
+    })
+    .catch(function() { out('fxRes', 'Could not fetch live rates. Check connection.'); });
+};
+
+// Mortgage / Loan (shared)
+window.mortGo = function(p) {
+  var P = num(p + 'Amt'), r = num(p + 'Rate') / 100 / 12, n = num(p + 'Yrs') * 12;
+  if (!P || !n) { return; }
+  var m = r === 0 ? P / n : P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  var tot = m * n;
+  out(p + 'Res', 'Monthly repayment:<b>' + eur(m) + '</b><div class="ln">Total repaid: ' + eur(tot) + '</div><div class="ln">Total interest: ' + eur(tot - P) + '</div>');
+};
+
+// VAT
+window.vatGo = function() {
+  var a = num('vAmt'), rt = parseFloat(document.getElementById('vRate').value) / 100;
+  var dir = document.getElementById('vDir').value;
+  if (dir === 'add') {
+    out('vRes', 'Gross (incl. VAT):<b>' + eur(a * (1 + rt)) + '</b><div class="ln">VAT amount: ' + eur(a * rt) + '</div>');
+  } else {
+    var net = a / (1 + rt);
+    out('vRes', 'Net (excl. VAT):<b>' + eur(net) + '</b><div class="ln">VAT amount: ' + eur(a - net) + '</div>');
+  }
+};
+
+// Percentage
+window.pctGo = function() {
+  var x = num('pX'), y = num('pY');
+  var h = x + '% of ' + y + ' =<b>' + (x / 100 * y).toFixed(2) + '</b>';
+  h += '<div class="ln">' + x + ' is ' + (y === 0 ? '-' : (x / y * 100).toFixed(2)) + '% of ' + y + '</div>';
+  h += '<div class="ln">Change ' + x + ' &#8594; ' + y + ': ' + (x === 0 ? '-' : ((y - x) / x * 100).toFixed(2)) + '%</div>';
+  out('pRes', h);
+};
+
+// Redundancy - UPDATE ANNUALLY: weekly cap 600
+window.redGo = function() {
+  var yrs = num('rYrs'), pay = Math.min(num('rPay'), 600);
+  if (yrs < 2) { out('rRes', 'Minimum 2 years continuous service required for statutory redundancy.'); return; }
+  var weeks = yrs * 2 + 1;
+  out('rRes', 'Statutory lump sum (tax-free):<b>' + eur(weeks * pay) + '</b><div class="ln">' + weeks.toFixed(1) + ' weeks at ' + eur(pay) + ' (capped at \u20AC600/week)</div>');
+};
+
+// CAT - UPDATE ANNUALLY: thresholds in the select options, rate 33%
+window.catGo = function() {
+  var val = num('catVal'), th = parseFloat(document.getElementById('catGrp').value), prior = num('catPrior');
+  var remaining = Math.max(0, th - prior);
+  var taxable = Math.max(0, val - remaining);
+  var tax = taxable * 0.33;
+  out('catRes', 'CAT due:<b>' + eur(tax) + '</b><div class="ln">Threshold remaining: ' + eur(remaining) + '</div><div class="ln">Taxable amount: ' + eur(taxable) + ' at 33%</div><div class="ln">You keep: ' + eur(val - tax) + '</div>');
+};
+
+// Stamp duty - UPDATE ANNUALLY: bands
+window.sdGo = function() {
+  var v = num('sdVal'), d = 0;
+  d += Math.min(v, 1000000) * 0.01;
+  if (v > 1000000) { d += (Math.min(v, 1500000) - 1000000) * 0.02; }
+  if (v > 1500000) { d += (v - 1500000) * 0.06; }
+  out('sdRes', 'Stamp duty:<b>' + eur(d) + '</b><div class="ln">Effective rate: ' + (v ? (d / v * 100).toFixed(2) : 0) + '%</div>');
+};
+
+// Help to Buy - UPDATE ANNUALLY: 30000 cap, 500000 price limit
+window.htbGo = function() {
+  var p = num('htbPrice'), t = num('htbTax');
+  if (p > 500000) { out('htbRes', 'Not eligible &#8212; price exceeds the \u20AC500,000 limit.'); return; }
+  var refund = Math.min(p * 0.10, 30000, t);
+  out('htbRes', 'Maximum HTB refund:<b>' + eur(refund) + '</b><div class="ln">Lowest of: 10% of price (' + eur(p * 0.10) + '), \u20AC30,000 cap, tax paid (' + eur(t) + ')</div>');
+};
+
+// Rent credit - UPDATE ANNUALLY: caps in select
+window.rentGo = function() {
+  var r = num('rtRent'), cap = parseFloat(document.getElementById('rtType').value);
+  var c = Math.min(r * 0.20, cap);
+  out('rtRes', 'Rent tax credit:<b>' + eur(c) + '</b><div class="ln">20% of rent, capped at ' + eur(cap) + '</div>');
+};
+
+// BIK - UPDATE ANNUALLY: OMV relief default and rate table
+window.bikGo = function() {
+  var omv = Math.max(0, num('bOmv') - num('bRelief'));
+  var km = num('bKm'), cat = parseInt(document.getElementById('bCat').value, 10);
+  var bands = [[26000, [22.5, 26.25, 30, 33.75, 37.5]], [39000, [18, 21, 24, 27, 30]], [48000, [13.5, 15.75, 18, 20.25, 22.5]], [99999999, [9, 10.5, 12, 13.5, 15]]];
+  var rate = 0;
+  for (var i = 0; i < bands.length; i++) { if (km <= bands[i][0]) { rate = bands[i][1][cat]; break; } }
+  var cash = omv * rate / 100;
+  var taxCost = cash * parseFloat(document.getElementById('bTax').value);
+  out('bRes', 'Annual cash equivalent (BIK):<b>' + eur(cash) + '</b><div class="ln">Rate: ' + rate + '% of adjusted OMV ' + eur(omv) + '</div><div class="ln">Est. tax cost to you: ' + eur(taxCost) + '/year (' + eur(taxCost / 12) + '/month)</div>');
+};
+
+// VRT - band table 2021+ WLTP
+window.vrtGo = function() {
+  var omsp = num('vrOmsp'), co2 = num('vrCo2'), nox = num('vrNox');
+  var t = [[50, 7], [80, 9], [85, 9.75], [90, 10.5], [95, 11.25], [100, 12], [105, 12.75], [110, 13.5], [115, 15.25], [120, 16], [125, 16.75], [130, 17.5], [135, 19.25], [140, 20], [145, 21.5], [150, 25], [155, 27.5], [170, 30], [190, 35], [99999, 41]];
+  var pc = 41;
+  for (var i = 0; i < t.length; i++) { if (co2 <= t[i][0]) { pc = t[i][1]; break; } }
+  var vrt = omsp * pc / 100;
+  var noxLevy = 0;
+  if (nox > 0) {
+    noxLevy += Math.min(nox, 40) * 5;
+    if (nox > 40) { noxLevy += (Math.min(nox, 80) - 40) * 15; }
+    if (nox > 80) { noxLevy += (nox - 80) * 25; }
+  }
+  out('vrRes', 'Estimated VRT:<b>' + eur(vrt + noxLevy) + '</b><div class="ln">CO2 band: ' + pc + '% of OMSP</div><div class="ln">NOx levy: ' + eur(noxLevy) + '</div>');
+};
+
+// MUP
+window.mupGo = function() {
+  var ml = num('muMl'), abv = num('muAbv');
+  var grams = ml * abv / 100 * 0.789;
+  out('muRes', 'Minimum unit price:<b>' + eur(grams * 0.10) + '</b><div class="ln">Alcohol: ' + grams.toFixed(1) + 'g = ' + (grams / 10).toFixed(1) + ' standard drinks</div>');
+};
+
+});
+</script>
+</body>
+</html>
